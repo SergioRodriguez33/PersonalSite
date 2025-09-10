@@ -1,0 +1,22 @@
+site_name: sergio_rodriguez
+
+theme:
+  name: material
+  palette:
+    primary: black
+    scheme:
+
+nav:
+  - Home: index.md
+  - Networking Studies and Concepts:
+      - CCNA Labs:
+          - VLANs Using ROAS: labs/CCNA/VLANs_1.md
+      - Wireshark Labs:
+          - Lab 1: labs/Wireshark/lab1.md
+  - Home Lab:
+    - Active Directory: labs/HomeLab/ActiveDirectory.md
+    - Automation: labs/HomeLab/Automation.md
+    - VPN: labs/HomeLab/VPN.md
+    - MFA: labs/HomeLab/MFA.md
+    - Network Monitoring: labs/HomeLab/NetworkMonitoring.md
+
