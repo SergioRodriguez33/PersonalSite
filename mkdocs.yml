@@ -1,0 +1,17 @@
+site_name: sergio_rodriguez
+
+theme:
+  name: material
+  palette:
+    primary: black
+    scheme:
+
+nav:
+  - Home: index.md
+  - Networking Studies and Concepts:
+      - CCNA Labs:
+          - VLANs Using ROAS: labs/CCNA/VLANs_1.md
+  - Home Lab:
+    - Windows Upgrade Solution - Proposal: labs/HomeLab/WindowsUpgradePlan.md
+    - Windows Upgrade Solution - Environment Setup: labs/HomeLab/EnvironmentSetup.md
+
