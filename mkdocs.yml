@@ -11,7 +11,9 @@ nav:
   - Networking Studies and Concepts:
       - CCNA Labs:
           - VLANs Using ROAS: labs/CCNA/VLANs_1.md
-  - Home Lab:
-    - Windows Upgrade Solution - Proposal: labs/HomeLab/WindowsUpgradePlan.md
-    - Windows Upgrade Solution - Environment Setup: labs/HomeLab/EnvironmentSetup.md
+  - Enterprise Windows OS Upgrade Workflow:
+    - Proposal: labs/HomeLab/WindowsUpgradePlan.md
+    - Environment Setup: labs/HomeLab/EnvironmentSetup.md
+    - Upgrade Execution: labs/HomeLab/UpgradeExecution.md
+    - Conclusion and Impact: labs/HomeLab/BusinessImpact.md
 

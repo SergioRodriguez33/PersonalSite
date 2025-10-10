@@ -1,10 +1,10 @@
-# 🧩 Windows Upgrade Continuity System - Proposal
+# Windows Upgrade Continuity System - Proposal
 
 **Goal:** Zero-Downtime Windows 11 Upgrade for Shared Workstations & Addressing Low Storage Capacity
 
 ---
 
-## 🧠 Problem Statement
+## Problem Statement
 
 The City's IT division faces significant challenges when upgrading shared, domain-joined workstations from Windows 10 to Windows 11:
 
@@ -14,7 +14,7 @@ The City's IT division faces significant challenges when upgrading shared, domai
 
 ---
 
-## ⚙️ Proposed Solution
+## Proposed Solution
 
 This project demonstrates a **Windows Upgrade Continuity System** designed to solve both issues:  
 1️⃣ Maintain workstation availability for staff during upgrades.  
@@ -24,27 +24,19 @@ This project demonstrates a **Windows Upgrade Continuity System** designed to so
 
 ### 🔹 Ensuring Continuous Availability for Staff
 
-1. When a workstation (**Machine A**) requires an upgrade, a secondary, domain-joined device (**Machine B**) is deployed.  
-   Machine B boots from an image of Machine A, preserving the same applications, mapped drives, and credentials.
+1. When Machine A is scheduled for a Windows 11 upgrade, Machine B is temporarily deployed to take its place with no disruption to user access.
 
-2. **All user data** saved on Machine B from that point onward is redirected via Group Policy to a **folder on the Domain Controller**, ensuring that no work is stored locally.
+2. User folders from Machine A are synced to a shared directory on the Domain Controller (or another domain server) before the upgrade begins.
 
-3. Staff continue working on Machine B while Machine A is upgraded.  
-   All changes are written directly to the file server.
-
-4. After Machine A’s upgrade completes, a **hash verification** confirms that the restored user data on Machine A exactly matches the server copy.
-
-5. Machine B is then wiped, returning it to a ready state for the next workstation in the upgrade cycle.
+3. When users sign in to Machine B, their folder redirection policies automatically point to the synced data on the server—allowing immediate access to their previous files and ensuring all new work is saved directly to the centralized share.
 
 ---
 
 ### 🔹 Addressing Low Storage Capacity
 
-1. Before the upgrade, all user profiles on Machine A are backed up to the domain file server.  
-2. Verified backups allow safe deletion of local profiles, instantly freeing **20–50 GB** of disk space.  
-3. The Windows 11 upgrade is performed in-place on the newly available drive.  
-4. User profiles are restored from the server and verified by hash comparison.  
-5. The server retains compressed profile archives for **30 days** before deletion.
+1. Since user data is safely stored on the domain server, local user profiles can be cleared from Machine A to free up space for the Windows 11 upgrade.
+
+2. After the upgrade, user folders are restored from the server back to the local drive, maintaining data integrity and continuity throughout the process.
 
 ---
 
@@ -55,8 +47,9 @@ To simulate this upgrade solution, I have elected to modify my homelab environme
     
     - AD DS + File Server: 
     - GPO: Enforces folder redirection from Machine B to the Domain Controller
-    - Profile Backups: The profile backup is stored in the folder "\\DC1\ProfileBackup"
+    - Profile Backups: A backup of user data is stored in the folder "\\DC1\ProfileBackups"
+    - Profile Redirects: The workspace users will work off of is hosted on the shared folder "\\DC1\Redirected"
 
-2. Machine A – Workstation (Win 10 → 11)
-3. Machine B – Spare Workstation Continuity Device
+2. Machine A – The workstation that is the original host of user data and is to be upgraded
+3. Machine B – The spare workstation that users temporarily work with while Machine A is upgraded
 

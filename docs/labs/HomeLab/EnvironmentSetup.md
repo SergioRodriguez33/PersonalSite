@@ -1,4 +1,4 @@
-# Step 1: Environment Setup
+# Preparing Our Devices for the Upgrade
 
 ##  Machine A Setup - Staff Accounts
 
