@@ -482,6 +482,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#performing-the-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Performing the Upgrade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restoring-user-data-to-machine-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restoring User Data to Machine A
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -556,6 +574,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#performing-the-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Performing the Upgrade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restoring-user-data-to-machine-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      Restoring User Data to Machine A
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -584,10 +620,17 @@
 <p>Since the data is backed up to the server, I can restore the data after the upgrade is completed. The deletion clears up enough space on Machine A for the Windows upgrade.
 <img alt="Windows 10 Setup" src="../../../images/WindowsUpgrade/SS14.png" />
 <img alt="Windows 10 Setup" src="../../../images/WindowsUpgrade/SS15.png" /></p>
+<h2 id="performing-the-upgrade">Performing the Upgrade</h2>
 <pre><code>3. A this point, the machine is ready to be updated to Windows 11
 </code></pre>
 <p>With the newly allocated space on Machine A, it is now time to upgrade to Windows 11. At this point, we could choose from a variety of methods to perform the upgrade. </p>
-<p>For simplicity, I boot Machine A from a clean ISO image of Windows 11. Once that is done, I can restore user data from the folder share by copying over the data. </p>
+<p>For simplicity, I attach a Windows 11 ISO CD to my virtual machine, Machine A, then upgrade it to Windows 11. 
+<img alt="Windows 10 Setup" src="../../../images/WindowsUpgrade/SS16.png" /></p>
+<h2 id="restoring-user-data-to-machine-a">Restoring User Data to Machine A</h2>
+<p>Once the upgrade is done, I can restore user data from the folder share by copying over the data. I do this by signing in as an administrator, then opening the user account within the local disk on one tab, and the user account from the network share on another tab. From there, I just drag and drop all the folders.
+<img alt="Windows 10 Setup" src="../../../images/WindowsUpgrade/SS17.png" /></p>
+<p>Signing in as jdoe, I can see the copied data transfered successfully to the local drive of the newly upgraded Machine A. From this point onward, all staff that have their data copied over to the local disk of Machine A can resume using Machine A as the upgrade is now complete.
+<img alt="Windows 10 Setup" src="../../../images/WindowsUpgrade/SS18.png" /></p>
 
 
 
