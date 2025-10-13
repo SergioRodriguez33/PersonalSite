@@ -43,6 +43,8 @@ This project demonstrates a **Windows Upgrade Continuity System** designed to so
 ## Architecture Overview
 To simulate this upgrade solution, I have elected to modify my homelab environment in a way that enables me to simulate the implementation of this project. I have outlined below the overall layout of the technologies to be used.
 
+![Windows 10 Setup](../../images/WindowsUpgrade/SS19.png)
+
 1. Domain Controller
     
     - AD DS + File Server: 

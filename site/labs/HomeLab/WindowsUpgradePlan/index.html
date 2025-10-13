@@ -20,7 +20,7 @@
     
     
       
-        <title>Windows Upgrade Solution - Proposal - sergio_rodriguez</title>
+        <title>Proposal - sergio_rodriguez</title>
       
     
     
@@ -106,7 +106,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Windows Upgrade Solution - Proposal
+              Proposal
             
           </span>
         </div>
@@ -356,7 +356,7 @@
   
   
   <span class="md-ellipsis">
-    Home Lab
+    Enterprise Windows OS Upgrade Workflow
     
   </span>
   
@@ -367,7 +367,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            Home Lab
+            Enterprise Windows OS Upgrade Workflow
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -392,7 +392,7 @@
   
   
   <span class="md-ellipsis">
-    Windows Upgrade Solution - Proposal
+    Proposal
     
   </span>
   
@@ -405,7 +405,7 @@
   
   
   <span class="md-ellipsis">
-    Windows Upgrade Solution - Proposal
+    Proposal
     
   </span>
   
@@ -430,7 +430,7 @@
         <li class="md-nav__item">
   <a href="#problem-statement" class="md-nav__link">
     <span class="md-ellipsis">
-      🧠 Problem Statement
+      Problem Statement
     </span>
   </a>
   
@@ -439,11 +439,11 @@
         <li class="md-nav__item">
   <a href="#proposed-solution" class="md-nav__link">
     <span class="md-ellipsis">
-      ⚙️ Proposed Solution
+      Proposed Solution
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⚙️ Proposed Solution">
+    <nav class="md-nav" aria-label="Proposed Solution">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -499,7 +499,53 @@
   
   
   <span class="md-ellipsis">
-    Windows Upgrade Solution - Environment Setup
+    Environment Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UpgradeExecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upgrade Execution
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BusinessImpact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conclusion and Impact
     
   </span>
   
@@ -546,7 +592,7 @@
         <li class="md-nav__item">
   <a href="#problem-statement" class="md-nav__link">
     <span class="md-ellipsis">
-      🧠 Problem Statement
+      Problem Statement
     </span>
   </a>
   
@@ -555,11 +601,11 @@
         <li class="md-nav__item">
   <a href="#proposed-solution" class="md-nav__link">
     <span class="md-ellipsis">
-      ⚙️ Proposed Solution
+      Proposed Solution
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⚙️ Proposed Solution">
+    <nav class="md-nav" aria-label="Proposed Solution">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -610,10 +656,10 @@
 
 
 
-<h1 id="windows-upgrade-continuity-system-proposal">🧩 Windows Upgrade Continuity System - Proposal</h1>
+<h1 id="windows-upgrade-continuity-system-proposal">Windows Upgrade Continuity System - Proposal</h1>
 <p><strong>Goal:</strong> Zero-Downtime Windows 11 Upgrade for Shared Workstations &amp; Addressing Low Storage Capacity</p>
 <hr />
-<h2 id="problem-statement">🧠 Problem Statement</h2>
+<h2 id="problem-statement">Problem Statement</h2>
 <p>The City's IT division faces significant challenges when upgrading shared, domain-joined workstations from Windows 10 to Windows 11:</p>
 <ul>
 <li>
@@ -624,7 +670,7 @@
 </li>
 </ul>
 <hr />
-<h2 id="proposed-solution">⚙️ Proposed Solution</h2>
+<h2 id="proposed-solution">Proposed Solution</h2>
 <p>This project demonstrates a <strong>Windows Upgrade Continuity System</strong> designed to solve both issues:<br />
 1️⃣ Maintain workstation availability for staff during upgrades.<br />
 2️⃣ Free sufficient disk space to perform Windows 11 upgrades safely.</p>
@@ -632,31 +678,24 @@
 <h3 id="ensuring-continuous-availability-for-staff">🔹 Ensuring Continuous Availability for Staff</h3>
 <ol>
 <li>
-<p>When a workstation (<strong>Machine A</strong>) requires an upgrade, a secondary, domain-joined device (<strong>Machine B</strong>) is deployed.<br />
-   Machine B boots from an image of Machine A, preserving the same applications, mapped drives, and credentials.</p>
+<p>When Machine A is scheduled for a Windows 11 upgrade, Machine B is temporarily deployed to take its place with no disruption to user access.</p>
 </li>
 <li>
-<p><strong>All user data</strong> saved on Machine B from that point onward is redirected via Group Policy to a <strong>folder on the Domain Controller</strong>, ensuring that no work is stored locally.</p>
+<p>User folders from Machine A are synced to a shared directory on the Domain Controller (or another domain server) before the upgrade begins.</p>
 </li>
 <li>
-<p>Staff continue working on Machine B while Machine A is upgraded.<br />
-   All changes are written directly to the file server.</p>
-</li>
-<li>
-<p>After Machine A’s upgrade completes, a <strong>hash verification</strong> confirms that the restored user data on Machine A exactly matches the server copy.</p>
-</li>
-<li>
-<p>Machine B is then wiped, returning it to a ready state for the next workstation in the upgrade cycle.</p>
+<p>When users sign in to Machine B, their folder redirection policies automatically point to the synced data on the server—allowing immediate access to their previous files and ensuring all new work is saved directly to the centralized share.</p>
 </li>
 </ol>
 <hr />
 <h3 id="addressing-low-storage-capacity">🔹 Addressing Low Storage Capacity</h3>
 <ol>
-<li>Before the upgrade, all user profiles on Machine A are backed up to the domain file server.  </li>
-<li>Verified backups allow safe deletion of local profiles, instantly freeing <strong>20–50 GB</strong> of disk space.  </li>
-<li>The Windows 11 upgrade is performed in-place on the newly available drive.  </li>
-<li>User profiles are restored from the server and verified by hash comparison.  </li>
-<li>The server retains compressed profile archives for <strong>30 days</strong> before deletion.</li>
+<li>
+<p>Since user data is safely stored on the domain server, local user profiles can be cleared from Machine A to free up space for the Windows 11 upgrade.</p>
+</li>
+<li>
+<p>After the upgrade, user folders are restored from the server back to the local drive, maintaining data integrity and continuity throughout the process.</p>
+</li>
 </ol>
 <hr />
 <h2 id="architecture-overview">Architecture Overview</h2>
@@ -667,13 +706,14 @@
 <ul>
 <li>AD DS + File Server: </li>
 <li>GPO: Enforces folder redirection from Machine B to the Domain Controller</li>
-<li>Profile Backups: The profile backup is stored in the folder "\DC1\ProfileBackup"</li>
+<li>Profile Backups: A backup of user data is stored in the folder "\DC1\ProfileBackups"</li>
+<li>Profile Redirects: The workspace users will work off of is hosted on the shared folder "\DC1\Redirected"</li>
 </ul>
 </li>
 <li>
-<p>Machine A – Workstation (Win 10 → 11)</p>
+<p>Machine A – The workstation that is the original host of user data and is to be upgraded</p>
 </li>
-<li>Machine B – Spare Workstation Continuity Device</li>
+<li>Machine B – The spare workstation that users temporarily work with while Machine A is upgraded</li>
 </ol>
 
 
